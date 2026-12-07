@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "Hypixel SkyBlock quality-of-life overlays: pet XP, skill XP and more.",
+  "authors": ["Skizos"],
+  "contact": {
+    "sources": "https://github.com/${update_repo}",
+    "issues": "https://github.com/${update_repo}/issues"
+  },
+  "environment": "client",
+  "accessWidener": "sbmod.accesswidener",
+  "entrypoints": {
+    "client": ["io.github.skizos.sbmod.SbMod"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  }
+}

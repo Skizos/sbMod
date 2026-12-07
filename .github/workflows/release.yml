@@ -1,0 +1,35 @@
+name: Release
+
+# Push a tag like v1.0.1 (matching mod_version in gradle.properties) to publish a release.
+# Installed copies of the mod find it through the auto updater.
+# Tags containing a hyphen (v1.1.0-beta1) become pre-releases, seen only on the "Pre-releases" stream.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches gradle.properties
+        run: |
+          VERSION=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match mod_version=$VERSION in gradle.properties" >&2
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew build --no-daemon
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/sbMod-*.jar
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
